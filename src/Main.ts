@@ -1,17 +1,23 @@
 import {
+  AmbientLight,
   BoxGeometry,
+  DirectionalLight,
+  Light,
   Mesh,
   MeshBasicMaterial,
   PerspectiveCamera,
+  PointLight,
   Scene,
   WebGLRenderer
 } from 'three';
+import { WebsiteScene } from './view/WebsiteScene';
 
 export class Main {
   private scene!: Scene;
   private camera!: PerspectiveCamera;
   private renderer!: WebGLRenderer;
   private cube!: Mesh;
+  private light!: Light;
   private container: HTMLElement;
 
   constructor(containerId: string) {
@@ -21,7 +27,7 @@ export class Main {
       return;
     }
 
-    this.scene = new Scene();
+    this.scene = new WebsiteScene();
     this.camera = new PerspectiveCamera(90, window.innerWidth / window.innerHeight, 0.1, 1000);
     this.renderer = new WebGLRenderer({ antialias: true });
 
@@ -38,6 +44,13 @@ export class Main {
     // this.camera.position.x = 1;
     this.camera.position.z = 5;
     this.camera.position.y = 1;
+
+    this.light = new PointLight(0xffffff);
+    this.light.position.set(-1.5, 1.5, 1.5);
+    //  this.light.position.z = 3;
+    //   this.light.position.x = 3;
+    //   this.light.position.y = 3;
+    this.scene.add(this.light);
 
     // 3. Set up event listeners and start the animation loop
     window.addEventListener('resize', this.onWindowResize.bind(this), false);
@@ -56,6 +69,7 @@ export class Main {
     // Animation logic: rotate the cube
     // this.cube.rotation.x += 0.01;
     this.cube.rotation.y += 0.01;
+    this.light.rotation.y += 0.01;
 
     this.renderer.render(this.scene, this.camera);
   }

@@ -1,5 +1,5 @@
 import './style.css'; // Optional: for basic styling
-import { Main } from './main';
+import { Main } from './Main';
 
 document.addEventListener('DOMContentLoaded', () => {
     new Main('scene-container');
